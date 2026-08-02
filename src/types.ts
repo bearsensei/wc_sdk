@@ -1,15 +1,36 @@
-export type Page = "get-started" | "concepts" | "guides" | "reference" | "support";
+export type DocStatus = "preview" | "available";
 
-export interface NavItem {
-  label: string;
-  href: string;
-  active?: boolean;
+export type DocBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "list"; items: string[] }
+  | { type: "code"; code: string; language?: string; title?: string }
+  | { type: "note"; text: string; title?: string }
+  | { type: "table"; columns: string[]; rows: string[][] }
+  | {
+      type: "links";
+      items: { label: string; route: string; description?: string }[];
+    };
+
+export interface DocSection {
+  id: string;
+  title: string;
+  blocks: DocBlock[];
 }
 
-export const navItems = [
-  { label: "Get Started", page: "get-started" as Page },
-  { label: "Guides", page: "guides" as Page },
-  { label: "Concepts", page: "concepts" as Page },
-  { label: "API Overview", page: "reference" as Page },
-  { label: "Support", page: "support" as Page },
-];
+export interface DocPage {
+  groupId: string;
+  slug: string;
+  label: string;
+  title: string;
+  description: string;
+  status: DocStatus;
+  estimatedTime?: string;
+  prerequisites?: string[];
+  sections: DocSection[];
+}
+
+export interface DocGroup {
+  id: string;
+  label: string;
+  pages: DocPage[];
+}

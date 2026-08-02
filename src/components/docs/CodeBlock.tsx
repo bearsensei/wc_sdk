@@ -18,33 +18,46 @@ export function CodeBlock({ title, lang = "Terminal", children, highlightPrompt 
   };
 
   return (
-    <div className="rounded-xl overflow-hidden border border-border bg-card">
-      <div className="bg-wici-bg-tint px-4 py-2.5 flex items-center justify-between border-b border-border">
-        <span className="text-xs font-mono font-semibold tracking-widest text-wici-ink-mute uppercase">
+    <div className="overflow-hidden rounded-[10px] bg-code-bg">
+      <div
+        className="flex items-center justify-between px-4 py-2.5"
+        style={{
+          background: "rgba(255,255,255,0.05)",
+          borderBottom: "1px solid rgba(255,255,255,0.08)",
+        }}
+      >
+        <span className="text-[10px] font-mono font-semibold tracking-[0.07em] uppercase text-[#a9b2c4]">
           {title ?? lang}
         </span>
         <button
           onClick={handleCopy}
-          className="text-wici-ink-mute hover:text-wici-accent transition-colors flex items-center gap-1 text-xs font-medium"
+          className="flex items-center gap-1 text-xs font-medium text-[#a9b2c4] transition-colors hover:text-white"
         >
           {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
           {copied ? "Copied" : "Copy"}
         </button>
       </div>
-      <div className="p-4 font-mono text-sm text-wici-ink overflow-x-auto whitespace-pre leading-relaxed">
+      <div className="overflow-x-auto p-4 font-mono text-[13px] leading-[1.7] text-[#c5cdd8] whitespace-pre">
         {highlightPrompt
           ? children.split("\n").map((line, i) => {
               if (line.startsWith("$ ")) {
                 return (
                   <div key={i}>
-                    <span className="text-wici-accent font-semibold">$ </span>
+                    <span className="font-semibold text-[#6aa3f5]">$ </span>
                     <span>{line.slice(2)}</span>
+                  </div>
+                );
+              }
+              if (line.startsWith("✓")) {
+                return (
+                  <div key={i} className="text-[#6fc89a]">
+                    {line}
                   </div>
                 );
               }
               if (line.includes("[OK]")) {
                 return (
-                  <div key={i} className="text-wici-ink-soft">
+                  <div key={i} className="text-[#6fc89a]">
                     {line}
                   </div>
                 );
@@ -52,8 +65,8 @@ export function CodeBlock({ title, lang = "Terminal", children, highlightPrompt 
               if (line.startsWith("- ") && line.includes(":")) {
                 const [label, val] = line.split(": ");
                 return (
-                  <div key={i} className="text-wici-ink-soft">
-                    {label}: <span className="text-wici-accent font-bold">{val}</span>
+                  <div key={i} className="text-[#a9b2c4]">
+                    {label}: <span className="font-bold text-[#6aa3f5]">{val}</span>
                   </div>
                 );
               }
